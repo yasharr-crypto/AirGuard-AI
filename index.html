@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071522" />
+  <meta name="description" content="Air Guard AI — your personal urban air quality companion." />
+  <title>Air Guard AI — Breathe smarter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark"><span></span><span></span><span></span></span><span>Air Guard <b>AI</b></span></a>
+    <nav><a href="#dashboard" class="active">Dashboard</a><a href="#insights">Insights</a><a href="#action-plan">Action plan</a></nav>
+    <div class="top-actions"><span class="live-dot"></span><span class="live-label">LIVE AIR DATA</span><button class="icon-btn" id="refreshBtn" aria-label="Refresh data">↻</button></div>
+  </header>
+
+  <main class="shell" id="dashboard">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="spark">✦</span> YOUR PERSONAL AIR INTELLIGENCE</div>
+        <h1>Know your air.<br><em>Protect your day.</em></h1>
+        <p class="hero-copy">Clear, practical guidance for cleaner air — wherever life takes you.</p>
+      </div>
+      <div class="location-panel">
+        <label for="cityInput">YOUR LOCATION</label>
+        <div class="search-row"><span>⌖</span><input id="cityInput" value="Jabalpur" placeholder="Search city..." /><button id="searchBtn">Explore</button></div>
+        <button class="location-link" id="locateBtn">◎ Use my current location</button>
+        <div class="updated" id="updatedAt">Connecting to live air data…</div>
+      </div>
+    </section>
+
+    <section class="status-strip">
+      <div class="status-left"><span class="status-icon">✦</span><div><b id="statusHeadline">Checking your atmosphere</b><small id="statusSub">Fetching the latest available readings</small></div></div>
+      <div class="status-right"><span class="pulse"></span> AIR QUALITY MONITOR</div>
+    </section>
+
+    <section class="overview-grid">
+      <article class="card aqi-card">
+        <div class="card-head"><div><span class="section-kicker">AIR QUALITY INDEX</span><h2>Today's air snapshot</h2></div><span class="chip" id="aqiChip">LOADING</span></div>
+        <div class="aqi-main"><div class="aqi-number" id="aqiValue">--</div><div class="aqi-meta"><strong id="aqiLabel">Waiting for data</strong><span id="aqiAdvice">Your local air reading will appear here.</span></div></div>
+        <div class="scale"><div class="scale-fill" id="scaleFill"></div></div>
+        <div class="scale-labels"><span>Good</span><span>Moderate</span><span>Poor</span><span>Very poor</span><span>Severe</span></div>
+        <div class="pollutant-grid">
+          <div class="pollutant"><span>PM₂.₅</span><b id="pm25">--</b><small>µg/m³</small></div>
+          <div class="pollutant"><span>PM₁₀</span><b id="pm10">--</b><small>µg/m³</small></div>
+          <div class="pollutant"><span>NO₂</span><b id="no2">--</b><small>µg/m³</small></div>
+          <div class="pollutant"><span>O₃</span><b id="o3">--</b><small>µg/m³</small></div>
+        </div>
+      </article>
+
+      <article class="card guard-card">
+        <div class="card-head"><div><span class="section-kicker">AIR GUARD ADVISORY</span><h2>Your day, decoded</h2></div><span class="shield">⬡</span></div>
+        <div class="guard-orb"><div class="orb-inner"><span>✦</span><b id="guardScore">--</b><small>GUARD<br>STATUS</small></div></div>
+        <h3 id="guardTitle">Preparing your protection plan</h3>
+        <p id="guardText">Personalized guidance will update when your air reading arrives.</p>
+        <div class="guard-foot"><span class="mini-check">✓</span><span id="guardFoot">Based on current local air conditions</span></div>
+      </article>
+    </section>
+
+    <section class="section-block" id="insights">
+      <div class="section-heading"><div><span class="section-kicker">INTELLIGENCE LAYER</span><h2>What’s in your air?</h2></div><span class="muted-note">Live pollutant indicators</span></div>
+      <div class="insight-grid">
+        <article class="card mini-card"><div class="mini-top"><span class="poll-icon purple">◉</span><span class="trend" id="pm25Trend">● LIVE</span></div><h3>Fine particles <small>PM₂.₅</small></h3><div class="mini-value"><b id="pm25Big">--</b><small>µg/m³</small></div><p>Very small particles that can travel deep into the lungs.</p><div class="mini-bar"><i id="pm25Bar"></i></div></article>
+        <article class="card mini-card"><div class="mini-top"><span class="poll-icon blue">◌</span><span class="trend">● LIVE</span></div><h3>Coarse particles <small>PM₁₀</small></h3><div class="mini-value"><b id="pm10Big">--</b><small>µg/m³</small></div><p>Dust and larger airborne particles from roads and construction.</p><div class="mini-bar"><i id="pm10Bar"></i></div></article>
+        <article class="card mini-card"><div class="mini-top"><span class="poll-icon orange">⌁</span><span class="trend">● LIVE</span></div><h3>Nitrogen dioxide <small>NO₂</small></h3><div class="mini-value"><b id="no2Big">--</b><small>µg/m³</small></div><p>A gas commonly associated with traffic and combustion.</p><div class="mini-bar"><i id="no2Bar"></i></div></article>
+      </div>
+    </section>
+
+    <section class="section-block" id="action-plan">
+      <div class="section-heading"><div><span class="section-kicker">PERSONALIZED RECOMMENDATIONS</span><h2>Your cleaner-air action plan</h2></div><span class="ai-tag">✦ AI GUIDED</span></div>
+      <div class="action-grid" id="recommendations">
+        <article class="card action-card"><span class="action-icon">⌁</span><h3>Outdoor routine</h3><p>Recommendations will adapt to your local AQI.</p></article>
+        <article class="card action-card"><span class="action-icon">⌂</span><h3>Indoor air</h3><p>Simple steps to make your indoor space cleaner.</p></article>
+        <article class="card action-card"><span class="action-icon">↗</span><h3>Low-emission choices</h3><p>Small travel choices can reduce emissions.</p></article>
+      </div>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="card assistant-card">
+        <div class="assistant-head"><div class="assistant-avatar">✦</div><div><span class="section-kicker">AIR GUARD ASSISTANT</span><h2>Ask about your air</h2></div><span class="online"><i></i> READY</span></div>
+        <p class="assistant-intro">Ask a question about today's conditions, indoor air, outdoor plans or cleaner travel.</p>
+        <div class="suggestions"><button class="prompt-chip">Can I exercise outside?</button><button class="prompt-chip">How can I improve indoor air?</button><button class="prompt-chip">How should I commute?</button></div>
+        <div class="chat-log" id="chatLog"><div class="message bot"><span>✦</span><p>Hi! I’m your Air Guard assistant. Choose a suggested question or type your own.</p></div></div>
+        <form id="chatForm" class="chat-input"><input id="chatInput" placeholder="Ask Air Guard AI anything…" autocomplete="off" /><button aria-label="Send message">↑</button></form>
+        <small class="disclaimer">Guidance is informational and not a medical diagnosis. Follow local public-health advisories.</small>
+      </article>
+      <article class="card impact-card">
+        <span class="section-kicker">COMMUNITY IMPACT</span><h2>Cleaner choices.<br><em>Better tomorrow.</em></h2>
+        <p>Small daily changes can help reduce pollution at its source.</p>
+        <div class="impact-stat"><b>1</b><span>shared goal<br><strong>Cleaner air for all</strong></span></div>
+        <div class="impact-list"><div><span>✓</span> Choose shared or public transport</div><div><span>✓</span> Avoid unnecessary idling</div><div><span>✓</span> Save energy when possible</div></div>
+        <a href="#action-plan" class="text-link">Explore your action plan <b>→</b></a>
+      </article>
+    </section>
+
+    <footer><a class="brand footer-brand" href="#"><span class="brand-mark"><span></span><span></span><span></span></span><span>Air Guard <b>AI</b></span></a><span>Built for healthier communities · Data: Open-Meteo</span><span>Stay aware. Breathe wisely.</span></footer>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
